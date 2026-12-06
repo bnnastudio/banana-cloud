@@ -1,0 +1,60 @@
+name: Prepare draft release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag, for example v1.10.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: draft-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.repository == 'bnnastudio/banana-cloud'
+    runs-on: macos-26
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the version tag and source
+        run: |
+          python3 scripts/check-release.py
+          test "$RELEASE_TAG" = "v$(cat VERSION)"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+      - name: Compile unsigned iOS app (no tests)
+        run: ./scripts/build-ios.sh
+      - name: Create versioned release packages
+        run: python3 scripts/prepare-release.py
+      - name: Create or update a draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ASSETS="build/releases/$RELEASE_TAG"
+          (cd "$ASSETS" && shasum -a 256 -c SHA256SUMS)
+          BUILD="$(python3 -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["ios_build"]))' "$ASSETS/release.json")"
+          release_files=("$ASSETS/BananaCloud-$RELEASE_TAG-build$BUILD-unsigned.ipa" "$ASSETS/banana-cloud-source-$RELEASE_TAG.zip" "$ASSETS/banana-cloud-backend-$RELEASE_TAG.tar.gz" "$ASSETS/release.json" "$ASSETS/SHA256SUMS")
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = true || { echo 'Refusing to modify a published release.'; exit 1; }
+            gh release upload "$RELEASE_TAG" "${release_files[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" "${release_files[@]}" --draft --verify-tag \
+              --title "Banana Cloud ${RELEASE_TAG#v}" --notes-file "releases/$RELEASE_TAG.md"
+          fi

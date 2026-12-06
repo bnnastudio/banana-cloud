@@ -1,0 +1,32 @@
+name: Compile and package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - name: Check source syntax and versions (no application tests)
+        run: python3 scripts/check-release.py
+      - name: Compile unsigned iOS app (no tests)
+        run: ./scripts/build-ios.sh
+      - name: Create curated source and packages
+        run: python3 scripts/prepare-release.py
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: banana-cloud-review-packages
+          path: build/releases/*/*
+          retention-days: 14

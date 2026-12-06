@@ -1,0 +1,6 @@
+fastapi>=0.115.12,<1
+starlette>=0.49.1,<1
+uvicorn[standard]>=0.34,<1
+argon2-cffi>=23.1,<26
+Pillow>=11.2,<13
+pillow-heif>=0.22,<2

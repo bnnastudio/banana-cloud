@@ -1,0 +1,63 @@
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      CLOUDPHOTOS_DATA: /data
+      REQUIRE_STORAGE_MARKER: "true"
+      MAX_UPLOAD_BYTES: "${MAX_UPLOAD_BYTES:-21474836480}"
+      RESERVE_BYTES: "${RESERVE_BYTES:-268435456}"
+      SESSION_DAYS: "${SESSION_DAYS:-30}"
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${API_PORT:-8000}:8000"
+    volumes:
+      - type: bind
+        source: "${SSD_PATH:?Set SSD_PATH in .env to a directory on the mounted SSD}"
+        target: /data
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 4m
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    environment:
+      PHOTOS_DOMAIN: "${PHOTOS_DOMAIN:-photos.example.com}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

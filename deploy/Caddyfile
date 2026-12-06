@@ -1,0 +1,10 @@
+{$PHOTOS_DOMAIN} {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Strict-Transport-Security "max-age=31536000"
+    }
+    # Keep request streaming enabled so large videos aren't buffered in Pi RAM.
+    # Upload size and free-space limits are enforced by the application.
+    reverse_proxy api:8000
+}

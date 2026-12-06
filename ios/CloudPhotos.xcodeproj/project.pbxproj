@@ -1,0 +1,320 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		149A5F7CDB06847822AC4CAC /* CloudPhotos/Views/SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB85C0D3C442A5122EFEA48 /* CloudPhotos/Views/SettingsView.swift */; };
+		1645E290899ABE61DCE973C6 /* CloudPhotos/Views/LibraryRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EFD587FB3B60203B97A9687 /* CloudPhotos/Views/LibraryRoot.swift */; };
+		1EFE2E5A090E714B98495519 /* CloudPhotos/Services/APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80691842AFF2ED2FD065A0D /* CloudPhotos/Services/APIClient.swift */; };
+		24F0CD7369EE4F55500773D4 /* CloudPhotos/Views/LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5649BB661DF9DA95619F01C6 /* CloudPhotos/Views/LoginView.swift */; };
+		354B58C0BC369ED924E91FC7 /* CloudPhotos/Services/ImagePipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE965EB1651D114FCDA57BED /* CloudPhotos/Services/ImagePipeline.swift */; };
+		355988ED0014CFA459BCAF5D /* CloudPhotos/Services/ImportCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DD1F37441BA47699B1C335 /* CloudPhotos/Services/ImportCoordinator.swift */; };
+		37192FDBD021825A62ADC88A /* CloudPhotos/Services/LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80B21DE2B8A6A34144067013 /* CloudPhotos/Services/LibraryStore.swift */; };
+		3AA8641D81C10D64D2F66EDB /* CloudPhotos/Views/MediaGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE0BD7555221B3EB1144FEF8 /* CloudPhotos/Views/MediaGrid.swift */; };
+		58AFFFA8398F80FA9C4E8159 /* CloudPhotos/CloudPhotosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C83DC51522A1A0B1BD556C /* CloudPhotos/CloudPhotosApp.swift */; };
+		7852F8E4EF7FB22B8EA28BFF /* CloudPhotos/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C0AEA9D90989B272EF4E8629 /* CloudPhotos/Resources/PrivacyInfo.xcprivacy */; };
+		7FBCD89ED1795E2642B04975 /* CloudPhotos/Views/AlbumsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D3341B03D3977E42491BF7 /* CloudPhotos/Views/AlbumsView.swift */; };
+		87CA15D220CD89C3F5D0B4EE /* CloudPhotos/Views/MediaViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEFA9C006AF8A3CA777B1A0F /* CloudPhotos/Views/MediaViewer.swift */; };
+		9A5AC36715D81721623DCA3A /* CloudPhotos/Services/SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC3B0DB025A4629339B7EAE /* CloudPhotos/Services/SessionStore.swift */; };
+		A7190D6B346D4A2FD493128C /* CloudPhotos/Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 16A85D558F542A23A1DAA349 /* CloudPhotos/Resources/Assets.xcassets */; };
+		BDA9E6C0F3041D364DCB29CD /* CloudPhotos/Models/Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79E074B80C9F3989313F870E /* CloudPhotos/Models/Models.swift */; };
+		EE8BDCF67C036B86C44B5225 /* CloudPhotos/Views/PlacesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6EC0825ADB0B366F918DD87 /* CloudPhotos/Views/PlacesView.swift */; };
+		4A346A9D397C52C89CF75759 /* CloudPhotos/Views/FilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45C06EFC7D4153C0DC2624B /* CloudPhotos/Views/FilesView.swift */; };
+		8135F506A956AA80854D7B4E /* CloudPhotos/Views/FamilyAdminView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A08265352CC1A4310031397 /* CloudPhotos/Views/FamilyAdminView.swift */; };
+		8788422BF24BF3070882D6B4 /* CloudPhotos/Services/PhotoBackupIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03FFF55A0A321911E58F7A2C /* CloudPhotos/Services/PhotoBackupIndex.swift */; };
+		E8789679D0781C2D9E991230 /* CloudPhotos/Services/PhotoBackupCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C226E8BF0F7CA8188B291284 /* CloudPhotos/Services/PhotoBackupCoordinator.swift */; };
+		717B4E42B55DC64CD96702D8 /* CloudPhotos/Views/PhotoImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4935E2E1B6F4FB369CECC32 /* CloudPhotos/Views/PhotoImportView.swift */; };
+		8D07A6A0F68751ED5BFB5BA3 /* CloudPhotos/Views/PhotoBackupSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB07FB73CEA5AF209310BEFD /* CloudPhotos/Views/PhotoBackupSettings.swift */; };
+		67358D090CEE719ED426DA07 /* CloudPhotos/Services/PreviewDiskCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70553F09F769D8BB27C66B13 /* CloudPhotos/Services/PreviewDiskCache.swift */; };
+		8648310225DE3BA1C68AEF69 /* CloudPhotos/Services/FilePreviewPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = B56380072E0910322F3A969F /* CloudPhotos/Services/FilePreviewPipeline.swift */; };
+		B2B862B2E30E61CB09B8C6C3 /* CloudPhotos/Services/RecentMediaCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6469007796D0A9506E3B5884 /* CloudPhotos/Services/RecentMediaCache.swift */; };
+		4CE2E3C406BE38C1EE0A3C8B /* CloudPhotos/Views/RecentlyDeletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BA68D7F028CC811D1A07EF /* CloudPhotos/Views/RecentlyDeletedView.swift */; };
+		E78D516D72B42FE8DD868112 /* CloudPhotos/Views/FamilyLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690A82CF3850031428ADC4D6 /* CloudPhotos/Views/FamilyLibraryView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		16A85D558F542A23A1DAA349 /* CloudPhotos/Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = CloudPhotos/Resources/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		1AB85C0D3C442A5122EFEA48 /* CloudPhotos/Views/SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/SettingsView.swift; sourceTree = SOURCE_ROOT; };
+		3AC3B0DB025A4629339B7EAE /* CloudPhotos/Services/SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/SessionStore.swift; sourceTree = SOURCE_ROOT; };
+		4EFD587FB3B60203B97A9687 /* CloudPhotos/Views/LibraryRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/LibraryRoot.swift; sourceTree = SOURCE_ROOT; };
+		5649BB661DF9DA95619F01C6 /* CloudPhotos/Views/LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/LoginView.swift; sourceTree = SOURCE_ROOT; };
+		79E074B80C9F3989313F870E /* CloudPhotos/Models/Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Models/Models.swift; sourceTree = SOURCE_ROOT; };
+		80B21DE2B8A6A34144067013 /* CloudPhotos/Services/LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/LibraryStore.swift; sourceTree = SOURCE_ROOT; };
+		87C83DC51522A1A0B1BD556C /* CloudPhotos/CloudPhotosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/CloudPhotosApp.swift; sourceTree = SOURCE_ROOT; };
+		A6D3341B03D3977E42491BF7 /* CloudPhotos/Views/AlbumsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/AlbumsView.swift; sourceTree = SOURCE_ROOT; };
+		A8792157CB4F27FB949C035F /* CloudPhotos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = CloudPhotos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BEFA9C006AF8A3CA777B1A0F /* CloudPhotos/Views/MediaViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/MediaViewer.swift; sourceTree = SOURCE_ROOT; };
+		BF0BF427A40E77778C7B1745 /* CloudPhotos/Resources/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = CloudPhotos/Resources/Info.plist; sourceTree = SOURCE_ROOT; };
+		C0AEA9D90989B272EF4E8629 /* CloudPhotos/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = CloudPhotos/Resources/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
+		CE965EB1651D114FCDA57BED /* CloudPhotos/Services/ImagePipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/ImagePipeline.swift; sourceTree = SOURCE_ROOT; };
+		D6EC0825ADB0B366F918DD87 /* CloudPhotos/Views/PlacesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/PlacesView.swift; sourceTree = SOURCE_ROOT; };
+		DE0BD7555221B3EB1144FEF8 /* CloudPhotos/Views/MediaGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/MediaGrid.swift; sourceTree = SOURCE_ROOT; };
+		E4DD1F37441BA47699B1C335 /* CloudPhotos/Services/ImportCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/ImportCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		E80691842AFF2ED2FD065A0D /* CloudPhotos/Services/APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/APIClient.swift; sourceTree = SOURCE_ROOT; };
+		F45C06EFC7D4153C0DC2624B /* CloudPhotos/Views/FilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/FilesView.swift; sourceTree = SOURCE_ROOT; };
+		5A08265352CC1A4310031397 /* CloudPhotos/Views/FamilyAdminView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/FamilyAdminView.swift; sourceTree = SOURCE_ROOT; };
+		03FFF55A0A321911E58F7A2C /* CloudPhotos/Services/PhotoBackupIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/PhotoBackupIndex.swift; sourceTree = SOURCE_ROOT; };
+		C226E8BF0F7CA8188B291284 /* CloudPhotos/Services/PhotoBackupCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/PhotoBackupCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		E4935E2E1B6F4FB369CECC32 /* CloudPhotos/Views/PhotoImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/PhotoImportView.swift; sourceTree = SOURCE_ROOT; };
+		CB07FB73CEA5AF209310BEFD /* CloudPhotos/Views/PhotoBackupSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/PhotoBackupSettings.swift; sourceTree = SOURCE_ROOT; };
+		70553F09F769D8BB27C66B13 /* CloudPhotos/Services/PreviewDiskCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/PreviewDiskCache.swift; sourceTree = SOURCE_ROOT; };
+		B56380072E0910322F3A969F /* CloudPhotos/Services/FilePreviewPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/FilePreviewPipeline.swift; sourceTree = SOURCE_ROOT; };
+		6469007796D0A9506E3B5884 /* CloudPhotos/Services/RecentMediaCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Services/RecentMediaCache.swift; sourceTree = SOURCE_ROOT; };
+		33BA68D7F028CC811D1A07EF /* CloudPhotos/Views/RecentlyDeletedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/RecentlyDeletedView.swift; sourceTree = SOURCE_ROOT; };
+		690A82CF3850031428ADC4D6 /* CloudPhotos/Views/FamilyLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudPhotos/Views/FamilyLibraryView.swift; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E2AA269EB967A8853A258BFA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A3E27B8CA818264D75C8D81 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A8792157CB4F27FB949C035F /* CloudPhotos.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AD936FCBED631FA67E05C3EA = {
+			isa = PBXGroup;
+			children = (
+				87C83DC51522A1A0B1BD556C /* CloudPhotos/CloudPhotosApp.swift */,
+				79E074B80C9F3989313F870E /* CloudPhotos/Models/Models.swift */,
+				E80691842AFF2ED2FD065A0D /* CloudPhotos/Services/APIClient.swift */,
+				CE965EB1651D114FCDA57BED /* CloudPhotos/Services/ImagePipeline.swift */,
+				E4DD1F37441BA47699B1C335 /* CloudPhotos/Services/ImportCoordinator.swift */,
+				80B21DE2B8A6A34144067013 /* CloudPhotos/Services/LibraryStore.swift */,
+				3AC3B0DB025A4629339B7EAE /* CloudPhotos/Services/SessionStore.swift */,
+				A6D3341B03D3977E42491BF7 /* CloudPhotos/Views/AlbumsView.swift */,
+				4EFD587FB3B60203B97A9687 /* CloudPhotos/Views/LibraryRoot.swift */,
+				5649BB661DF9DA95619F01C6 /* CloudPhotos/Views/LoginView.swift */,
+				DE0BD7555221B3EB1144FEF8 /* CloudPhotos/Views/MediaGrid.swift */,
+				BEFA9C006AF8A3CA777B1A0F /* CloudPhotos/Views/MediaViewer.swift */,
+				D6EC0825ADB0B366F918DD87 /* CloudPhotos/Views/PlacesView.swift */,
+				1AB85C0D3C442A5122EFEA48 /* CloudPhotos/Views/SettingsView.swift */,
+				690A82CF3850031428ADC4D6 /* CloudPhotos/Views/FamilyLibraryView.swift */,
+				33BA68D7F028CC811D1A07EF /* CloudPhotos/Views/RecentlyDeletedView.swift */,
+				16A85D558F542A23A1DAA349 /* CloudPhotos/Resources/Assets.xcassets */,
+				C0AEA9D90989B272EF4E8629 /* CloudPhotos/Resources/PrivacyInfo.xcprivacy */,
+				BF0BF427A40E77778C7B1745 /* CloudPhotos/Resources/Info.plist */,
+				F45C06EFC7D4153C0DC2624B /* CloudPhotos/Views/FilesView.swift */,
+				5A08265352CC1A4310031397 /* CloudPhotos/Views/FamilyAdminView.swift */,
+				03FFF55A0A321911E58F7A2C /* CloudPhotos/Services/PhotoBackupIndex.swift */,
+				C226E8BF0F7CA8188B291284 /* CloudPhotos/Services/PhotoBackupCoordinator.swift */,
+				E4935E2E1B6F4FB369CECC32 /* CloudPhotos/Views/PhotoImportView.swift */,
+				CB07FB73CEA5AF209310BEFD /* CloudPhotos/Views/PhotoBackupSettings.swift */,
+				70553F09F769D8BB27C66B13 /* CloudPhotos/Services/PreviewDiskCache.swift */,
+				6469007796D0A9506E3B5884 /* CloudPhotos/Services/RecentMediaCache.swift */,
+				B56380072E0910322F3A969F /* CloudPhotos/Services/FilePreviewPipeline.swift */,
+				0A3E27B8CA818264D75C8D81 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34A04005BCAF206EEC990BD9 /* CloudPhotos */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04229C262AC03CB8C1234C52 /* Build configuration list for PBXNativeTarget "CloudPhotos" */;
+			buildPhases = (
+				878A52FC5FF6A57D50B7B870 /* Sources */,
+				E2AA269EB967A8853A258BFA /* Frameworks */,
+				41D311A605520FC7B8B9A980 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CloudPhotos;
+			productName = CloudPhotos;
+			productReference = A8792157CB4F27FB949C035F /* CloudPhotos.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = AAB2723FF2C8E6D1C298C1E4 /* Build configuration list for PBXProject "CloudPhotos" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AD936FCBED631FA67E05C3EA;
+			productRefGroup = 0A3E27B8CA818264D75C8D81 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34A04005BCAF206EEC990BD9 /* CloudPhotos */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		41D311A605520FC7B8B9A980 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A7190D6B346D4A2FD493128C /* CloudPhotos/Resources/Assets.xcassets in Resources */,
+				7852F8E4EF7FB22B8EA28BFF /* CloudPhotos/Resources/PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		878A52FC5FF6A57D50B7B870 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E78D516D72B42FE8DD868112 /* CloudPhotos/Views/FamilyLibraryView.swift in Sources */,
+				4CE2E3C406BE38C1EE0A3C8B /* CloudPhotos/Views/RecentlyDeletedView.swift in Sources */,
+				B2B862B2E30E61CB09B8C6C3 /* CloudPhotos/Services/RecentMediaCache.swift in Sources */,
+				8648310225DE3BA1C68AEF69 /* CloudPhotos/Services/FilePreviewPipeline.swift in Sources */,
+				67358D090CEE719ED426DA07 /* CloudPhotos/Services/PreviewDiskCache.swift in Sources */,
+				8D07A6A0F68751ED5BFB5BA3 /* CloudPhotos/Views/PhotoBackupSettings.swift in Sources */,
+				717B4E42B55DC64CD96702D8 /* CloudPhotos/Views/PhotoImportView.swift in Sources */,
+				E8789679D0781C2D9E991230 /* CloudPhotos/Services/PhotoBackupCoordinator.swift in Sources */,
+				8788422BF24BF3070882D6B4 /* CloudPhotos/Services/PhotoBackupIndex.swift in Sources */,
+				8135F506A956AA80854D7B4E /* CloudPhotos/Views/FamilyAdminView.swift in Sources */,
+				4A346A9D397C52C89CF75759 /* CloudPhotos/Views/FilesView.swift in Sources */,
+				58AFFFA8398F80FA9C4E8159 /* CloudPhotos/CloudPhotosApp.swift in Sources */,
+				BDA9E6C0F3041D364DCB29CD /* CloudPhotos/Models/Models.swift in Sources */,
+				1EFE2E5A090E714B98495519 /* CloudPhotos/Services/APIClient.swift in Sources */,
+				354B58C0BC369ED924E91FC7 /* CloudPhotos/Services/ImagePipeline.swift in Sources */,
+				355988ED0014CFA459BCAF5D /* CloudPhotos/Services/ImportCoordinator.swift in Sources */,
+				37192FDBD021825A62ADC88A /* CloudPhotos/Services/LibraryStore.swift in Sources */,
+				9A5AC36715D81721623DCA3A /* CloudPhotos/Services/SessionStore.swift in Sources */,
+				7FBCD89ED1795E2642B04975 /* CloudPhotos/Views/AlbumsView.swift in Sources */,
+				1645E290899ABE61DCE973C6 /* CloudPhotos/Views/LibraryRoot.swift in Sources */,
+				24F0CD7369EE4F55500773D4 /* CloudPhotos/Views/LoginView.swift in Sources */,
+				3AA8641D81C10D64D2F66EDB /* CloudPhotos/Views/MediaGrid.swift in Sources */,
+				87CA15D220CD89C3F5D0B4EE /* CloudPhotos/Views/MediaViewer.swift in Sources */,
+				EE8BDCF67C036B86C44B5225 /* CloudPhotos/Views/PlacesView.swift in Sources */,
+				149A5F7CDB06847822AC4CAC /* CloudPhotos/Views/SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07CA1E69F6068DEA30A4DA6B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		2B23A31EEC75B029432F2445 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		594BCDCC96599D88EF772A08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CloudPhotos/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.10.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.bananacloud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EDDA600A3F771F810A8065C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 15;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CloudPhotos/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.10.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.bananacloud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04229C262AC03CB8C1234C52 /* Build configuration list for PBXNativeTarget "CloudPhotos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDDA600A3F771F810A8065C9 /* Debug */,
+				594BCDCC96599D88EF772A08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAB2723FF2C8E6D1C298C1E4 /* Build configuration list for PBXProject "CloudPhotos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B23A31EEC75B029432F2445 /* Debug */,
+				07CA1E69F6068DEA30A4DA6B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 244210E48437B6556980A702 /* Project object */;
+}
