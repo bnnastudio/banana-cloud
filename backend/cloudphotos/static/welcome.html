@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Welcome to Banana Cloud</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f1;--card:#fff;--text:#24251e;--muted:#6b6d61;--line:#e6e5df;--accent:#f4d94c;--soft:#f5f4ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:auto;padding:64px 24px 40px}.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}.mark{width:44px;height:44px;border-radius:14px;background:var(--accent);display:grid;place-items:center;font-size:27px}.badge{display:inline-flex;align-items:center;gap:7px;margin:36px 0 14px;padding:5px 11px;background:var(--card);border:1px solid var(--line);border-radius:100px;font-size:12px;color:var(--muted)}.dot{width:6px;height:6px;background:#3da76f;border-radius:50%}h1{font-size:clamp(34px,6vw,48px);letter-spacing:-1.9px;line-height:1.08;margin:0 0 18px;font-weight:730}.intro{font-size:18px;color:var(--muted);max-width:550px;margin:0 0 32px}.steps{border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden}.step{display:flex;gap:17px;padding:25px 26px}.step+.step{border-top:1px solid var(--line)}.number{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-size:14px;font-weight:650}.content{min-width:0;flex:1}h2{font-size:17px;letter-spacing:-.3px;margin:1px 0 6px}p{margin:0 0 12px;color:var(--muted);font-size:14px}.button,button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--accent);border:0;border-radius:11px;color:#24251e;padding:11px 16px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}.address{display:flex;gap:8px;margin-top:12px}input{width:100%;min-width:0;font:14px ui-monospace,SFMono-Regular,monospace;color:var(--text);background:var(--soft);border:1px solid var(--line);padding:12px;border-radius:11px}.address button{white-space:nowrap;flex-shrink:0;background:var(--soft);color:var(--text);border:1px solid var(--line)}.note{font-size:12px;margin:9px 0 0}footer{margin-top:24px;display:flex;justify-content:space-between;gap:18px;font-size:12px;color:var(--muted)}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #70a8ff;outline-offset:3px}.status{min-height:18px;font-size:12px;color:var(--muted);margin-top:5px}@media(max-width:520px){main{padding-top:32px}.step{padding:21px 18px;gap:12px}footer{flex-direction:column;gap:8px}.address{flex-direction:column}.address button{align-self:flex-start}}
+@media(prefers-color-scheme:dark){:root{--bg:#171914;--card:#22251e;--text:#f4f4eb;--muted:#a9ae9e;--line:#363b30;--soft:#2c3027}}
+</style>
+</head>
+<body><main>
+<div class="brand"><div class="mark" aria-hidden="true">🍌</div>Banana Cloud</div>
+<div class="badge"><span class="dot" aria-hidden="true"></span>Welcome to your cloud</div>
+<h1>Your photos.<br>Your own little cloud.</h1>
+<p class="intro">You’re in the right place. A few simple steps and your library will be with you on your iPhone.</p>
+<div class="steps">
+<section class="step"><span class="number" aria-hidden="true">1</span><div class="content"><h2>Get the iPhone app</h2><p>Use a Mac or Windows computer to install Banana Cloud with your Apple Account. You only need to set this up once.</p><a class="button" href="https://github.com/bnnastudio/banana-cloud/blob/main/docs/quick-start.md#2-install-on-your-iphone" target="_blank" rel="noopener noreferrer">Show me how <span aria-hidden="true">&nbsp;↗</span></a><p class="note">Signing may need renewal. The installation guide explains automatic refresh.</p></div></section>
+<section class="step"><span class="number" aria-hidden="true">2</span><div class="content"><h2>Connect to this cloud</h2><p>Open Banana Cloud and paste this address into the Server field.</p><div class="address"><input id="server" aria-label="Your server address" readonly value="Open this page through your server"><button id="copy" type="button">Copy address</button></div><div class="status" id="copy-status" role="status" aria-live="polite"></div><p class="note" id="network-note">Use the same home Wi-Fi for a local address. Your administrator can set up access away from home.</p></div></section>
+<section class="step"><span class="number" aria-hidden="true">3</span><div class="content"><h2>Sign in and make yourself at home</h2><p>Use the email and password your administrator created. Tap + in the app to add your first photos.</p><p class="note">Setting up the household? Add people and allocate Family storage in Settings → Manage Family.</p></div></section>
+</div>
+<footer><span>Your library stays behind your account.</span><a href="https://github.com/bnnastudio/banana-cloud/blob/main/docs/user-guide.md" target="_blank" rel="noopener noreferrer">Need a hand? Read the guide ↗</a></footer>
+</main>
+<script>
+const field=document.getElementById('server');
+if(['http:','https:'].includes(location.protocol)){field.value=location.origin;}
+else{field.value='http://your-pi.local:8000';}
+if(location.protocol==='https:'){document.getElementById('network-note').textContent='Use this same address whenever your administrator has made it available.';}
+document.getElementById('copy').addEventListener('click',async()=>{
+const status=document.getElementById('copy-status');
+try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(field.value);}else{field.focus();field.select();field.setSelectionRange(0,field.value.length);if(!document.execCommand('copy'))throw Error('copy');}status.textContent='Copied. Paste it into Banana Cloud.';}
+catch{field.focus();field.select();field.setSelectionRange(0,field.value.length);status.textContent='Select and copy the address above.';}
+});
+</script></body></html>

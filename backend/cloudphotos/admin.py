@@ -3,6 +3,7 @@ import argparse
 import getpass
 import sys
 import uuid
+from fastapi import HTTPException
 from .db import connection, initialize
 from .processing import iso_now
 from .security import passwords
@@ -11,11 +12,13 @@ from .security import passwords
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for command in ("add-user", "set-password", "disable-user", "enable-user", "make-admin", "revoke-admin", "set-quota"):
+    for command in ("add-user", "setup-admin", "set-password", "disable-user", "enable-user", "make-admin", "revoke-admin", "set-quota"):
         sub = commands.add_parser(command)
         sub.add_argument("email")
         if command == "set-quota":
             sub.add_argument("gb", type=int, help="Decimal GB; shared by photos, videos and files")
+        if command == "setup-admin":
+            sub.add_argument("--quota-gb", type=int, default=200, help="First administrator allowance in decimal GB")
     commands.add_parser("list-users")
     commands.add_parser("retry-previews")
     args = parser.parse_args()
@@ -35,11 +38,14 @@ def main():
         sys.exit("Enter a valid email address.")
     with connection() as db:
         user = db.execute("SELECT * FROM users WHERE email=? COLLATE NOCASE", (email,)).fetchone()
-    if args.command == "add-user" and user:
+        if args.command == "setup-admin" and db.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
+            sys.exit("Accounts already exist. Sign in with your existing administrator; setup did not change any accounts.")
+    creates_account = args.command in ("add-user", "setup-admin")
+    if creates_account and user:
         sys.exit("That user already exists. Use set-password instead.")
-    if args.command != "add-user" and not user:
+    if not creates_account and not user:
         sys.exit("User not found.")
-    if args.command in ("add-user", "set-password"):
+    if args.command in ("add-user", "setup-admin", "set-password"):
         password = getpass.getpass("Password (at least 12 characters): ")
         if len(password) < 12 or len(password) > 1024:
             sys.exit("Password must contain 12–1024 characters.")
@@ -47,11 +53,17 @@ def main():
             sys.exit("Passwords did not match.")
         encoded = passwords.hash(password)
         with connection() as db:
-            if args.command == "add-user":
+            if creates_account:
                 db.execute("BEGIN IMMEDIATE")
                 from .storage import DEFAULT_QUOTA, check_allocation
-                check_allocation(db, DEFAULT_QUOTA)
-                db.execute("INSERT INTO users (id,email,password_hash,created_at) VALUES (?,?,?,?)", (str(uuid.uuid4()), email, encoded, iso_now()))
+                if args.command == "setup-admin" and db.execute("SELECT COUNT(*) FROM users").fetchone()[0]:
+                    sys.exit("Another account was created during setup. Existing accounts were kept; no administrator was added.")
+                quota = args.quota_gb * 1_000_000_000 if args.command == "setup-admin" else DEFAULT_QUOTA
+                if quota < 0 or quota > 1_000_000_000_000_000:
+                    sys.exit("Choose a quota between 0 and 1,000,000 GB.")
+                check_allocation(db, quota)
+                db.execute("INSERT INTO users (id,email,password_hash,created_at,is_admin,quota_bytes) VALUES (?,?,?,?,?,?)",
+                           (str(uuid.uuid4()), email, encoded, iso_now(), args.command == "setup-admin", quota))
             else:
                 db.execute("UPDATE users SET password_hash=? WHERE id=?", (encoded, user["id"]))
                 db.execute("DELETE FROM sessions WHERE user_id=?", (user["id"],))
@@ -89,4 +101,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except HTTPException as error:
+        sys.exit(error.detail)

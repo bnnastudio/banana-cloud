@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import hashlib
 import logging
 import os
@@ -9,10 +10,11 @@ import time
 import uuid
 from contextlib import asynccontextmanager, suppress
 from datetime import datetime
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 from .config import settings
 from .db import connection, initialize, original_path, preview_path
@@ -106,6 +108,19 @@ def health():
     if settings.require_volume_marker and not (settings.data / ".cloudphotos-volume").is_file():
         raise HTTPException(503, "Storage unavailable.")
     return {"status": "ok"}
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def welcome():
+    page = (Path(__file__).parent / "static" / "welcome.html").read_text()
+    style = re.search(r"<style>(.*?)</style>", page, re.S).group(1)
+    script = re.search(r"<script>(.*?)</script>", page, re.S).group(1)
+    digest = lambda content: base64.b64encode(hashlib.sha256(content.encode()).digest()).decode()
+    return HTMLResponse(page, headers={
+        "Content-Security-Policy": f"default-src 'none'; style-src 'sha256-{digest(style)}'; script-src 'sha256-{digest(script)}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        "Referrer-Policy": "no-referrer",
+        "X-Frame-Options": "DENY",
+    })
 
 
 @app.post("/api/auth/login")

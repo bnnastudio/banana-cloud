@@ -18,9 +18,9 @@ STAMP = (2026, 1, 1, 0, 0, 0)
 EXPORT_MARKER = 'Banana Cloud curated publication tree\n'
 FIXED = (
     'README.md', 'VERSION', 'CHANGELOG.md', 'COPYRIGHT.md', 'CONTRIBUTING.md', 'SECURITY.md',
-    '.gitignore', '.env.example', 'compose.yaml', 'deploy/Caddyfile',
+    '.gitignore', '.env.example', 'compose.yaml', 'deploy/Caddyfile', 'setup.py',
     'docs/backend-install.md', 'docs/ios-install.md', 'docs/user-guide.md',
-    'docs/architecture.md', 'docs/remote-access.md', 'docs/releases.md',
+    'docs/architecture.md', 'docs/remote-access.md', 'docs/releases.md', 'docs/quick-start.md',
     'scripts/build-ios.sh', 'scripts/package-ios.py', 'scripts/check-release.py',
     'scripts/prepare-release.py', 'scripts/publish-draft.sh',
     'ios/CloudPhotos.xcodeproj/project.pbxproj',
@@ -31,7 +31,7 @@ FIXED = (
 def publication_paths():
     paths = {ROOT / name for name in FIXED}
     for folder, suffixes in (
-        ('backend', {'.py', '.txt'}),
+        ('backend', {'.py', '.txt', '.html'}),
         ('ios/CloudPhotos', {'.swift', '.plist', '.xcprivacy', '.json', '.png'}),
         ('.github', {'.md', '.yml', '.yaml', ''}),
         ('releases', {'.md'}),
@@ -85,13 +85,13 @@ def write_zip(destination, root, paths):
 def write_backend(destination, root):
     import gzip
     with destination.open('wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', mtime=0, filename='') as zipped, tarfile.open(fileobj=zipped, mode='w') as archive:
-        paths = [p for p in files(root) if p.relative_to(root).parts[0] in ('backend', 'deploy', 'docs') or p.relative_to(root).as_posix() in ('compose.yaml', '.env.example', 'VERSION', 'COPYRIGHT.md')]
+        paths = [p for p in files(root) if p.relative_to(root).parts[0] in ('backend', 'deploy', 'docs') or p.relative_to(root).as_posix() in ('compose.yaml', '.env.example', 'VERSION', 'COPYRIGHT.md', 'setup.py')]
         for path in paths:
             info = tarfile.TarInfo('banana-cloud/' + path.relative_to(root).as_posix())
             data = path.read_bytes()
             info.size = len(data); info.mtime = 0; info.mode = 0o644
             archive.addfile(info, io.BytesIO(data))
-        data = b'# Banana Cloud backend\n\nStart with docs/backend-install.md. Copy .env.example to .env and point SSD_PATH to a folder on your existing mounted drive. No formatting is required.\n'
+        data = b'# Banana Cloud backend\n\nOn a 64-bit Raspberry Pi / Debian server, run `python3 setup.py` for guided installation. Read docs/quick-start.md first. Setup uses an existing mounted drive and never formats it. Existing installations should follow docs/backend-install.md for upgrades.\n'
         info = tarfile.TarInfo('banana-cloud/README.md'); info.size = len(data); info.mode = 0o644
         archive.addfile(info, io.BytesIO(data))
 

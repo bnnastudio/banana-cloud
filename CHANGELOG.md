@@ -2,6 +2,17 @@
 
 Versions use semantic versioning. iOS build numbers increase for each distributed build.
 
+## 1.10.1 — draft
+
+- Added `python3 setup.py`: a four-step first-install wizard for mounted-drive selection, optional official Docker installation, configuration, startup and administrator creation. Existing configurations/libraries are preserved.
+- Added atomic, local-only `setup-admin` account bootstrap with a configurable allowance and hidden password prompt. It refuses to modify an existing household.
+- Added a lightweight server welcome page with connection instructions and a copy-address button.
+- Replaced Xcode-first instructions with a short Mac/Windows IPA signing guide, plus separate instructions for people joining an existing family.
+- Included the wizard and welcome page in source/backend release packages.
+- Switched GitHub compilation to the standard Intel macOS runner after earlier ARM jobs could not acquire capacity.
+
+App: 1.10.1, build 16. Backend: 1.10.1, schema 4. No changes to the iOS interface or installed app identity. Installer execution, package installation, drive writes, account creation and device signing remain untested; syntax, compilation and packaging checks only.
+
 ## 1.10.0 — draft
 
 - Renamed the installed app and backend presentation to **Banana Cloud**.

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   draft:
     if: github.repository == 'bnnastudio/banana-cloud'
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 40
     permissions:
       contents: write

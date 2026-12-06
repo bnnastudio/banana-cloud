@@ -1,5 +1,9 @@
 # Install the server
 
+**For a new installation, start with [the guided quick start](quick-start.md).** Run `python3 setup.py` from the extracted project on your Pi. This guide covers manual setup and existing-server upgrades.
+
+The installer is for first setup only: it uses an existing mounted drive, saves `.env` and a private setup record, and creates the first administrator through a local hidden password prompt. It does not expose a public account-creation page. Existing installations are not overwritten or upgraded.
+
 Banana Cloud stores unchanged originals and a SQLite database in one data directory on an existing mounted drive. These instructions create an application folder; they do not format, repartition or repair the drive.
 
 ## Requirements
@@ -66,11 +70,10 @@ The first image build downloads dependencies and may take several minutes. Only 
 Create an account through a hidden terminal password prompt, then promote your first administrator:
 
 ```bash
-docker compose exec api python -m cloudphotos.admin add-user owner@example.com
-docker compose exec api python -m cloudphotos.admin make-admin owner@example.com
+docker compose exec api python -m cloudphotos.admin setup-admin owner@example.com --quota-gb 200
 ```
 
-Passwords must be at least 12 characters. Do not put them in command arguments, release files or issue reports.
+`setup-admin` creates the first administrator atomically and refuses if any accounts already exist. For later members, use the app or `add-user`. Passwords must be at least 12 characters. Do not put them in command arguments, release files or issue reports.
 
 Sign in through the iOS app. The administrator can manage household accounts and allowances from **Settings → Manage Family**. Personal photos, videos and Files share a default allowance of **200 decimal GB** per new user. The shared Family library has a separate allowance and starts at **0 GB** until allocated by an administrator. All allocations must fit available drive capacity; an allowance is a logical limit rather than a reserved disk partition.
 
@@ -117,4 +120,4 @@ docker compose up -d --no-deps api
 docker compose logs --tail=80 api
 ```
 
-Version 1.10.0 retains schema 4 from 1.9.0. No disk formatting is required. The client can continue using backend 1.9.0.
+Version 1.10.1 retains schema 4 from 1.9.0. No disk formatting is required. The client can continue using backend 1.9.0.

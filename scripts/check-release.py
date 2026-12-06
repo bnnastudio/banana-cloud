@@ -18,6 +18,7 @@ assert builds and len(set(builds)) == 1, 'Xcode build numbers differ'
 module = ast.parse((ROOT / 'backend/cloudphotos/__init__.py').read_text())
 backend_version = next(ast.literal_eval(n.value) for n in module.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == '__version__' for t in n.targets))
 assert backend_version == version, 'Backend version differs from VERSION'
+ast.parse((ROOT / 'setup.py').read_text(), filename='setup.py')
 for directory in ('backend', 'scripts'):
     for path in (ROOT / directory).rglob('*.py'):
         if '__pycache__' not in path.parts:

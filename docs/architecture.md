@@ -55,4 +55,10 @@ The server's `/docs` and `/openapi.json` describe the live API. `/api/` endpoint
 | `/api/family/*` | Administrator accounts/allocations and the separate shared library |
 | Trash routes in the live schema | Personal/Family restoration and permanent deletion |
 
-Schema 4 is retained in release 1.10.0. Existing 1.9.0 clients/servers remain compatible. Functional access-control, upload, lifecycle and device gesture/playback checks remain pending; compilation and syntax checks do not prove these behaviours.
+Schema 4 is retained in release 1.10.1. Existing 1.9.0 clients/servers remain compatible. Functional access-control, upload, lifecycle and device gesture/playback checks remain pending; compilation and syntax checks do not prove these behaviours.
+
+## Guided installation
+
+`setup.py` runs on the Linux host and is for first installations. It lists mounted non-root filesystems with UUIDs, validates the selected mount before writing/starting, and creates a dedicated data folder and marker. Existing configuration/library detection prevents accidental reinstallation. A private local setup record supports resuming; password entry remains inside the local admin CLI and is never placed in `.env`, a URL or command argument. The atomic `setup-admin` transaction refuses if any users already exist.
+
+The public `/` welcome page serves only static instructions. It has no registration, administration or photo access, and derives the copyable base address from the browser origin. Inline script/style hashes constrain its content-security policy.

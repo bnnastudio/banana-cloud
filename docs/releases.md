@@ -84,3 +84,5 @@ The compile workflow has read-only repository permission. It checks Python synta
 Application tests are intentionally deferred. Existing shared-album regression checks are included as source, but are not run by these workflows. Before publishing, the owner should review installation/signing, horizontal swipe completion and cancellation, zoom, video playback/dismissal, account isolation, uploads/background recovery, quotas and deletion on disposable data or a safely backed-up setup. Record actual results in the notes; do not describe compilation as functional verification.
 
 The owner publishes a reviewed draft manually through GitHub Releases. No app-store submission or license choice is implied by publishing a release.
+
+The workflows use the standard `macos-26-intel` image with Xcode 26.5. Earlier 1.10.0 runs could not acquire an ARM runner; the next draft uses the Intel pool. No larger paid runner is requested.

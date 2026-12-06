@@ -37,3 +37,5 @@ deploy/enable-public-https.py
 deploy/manage-port-forwarding.py
 deploy/cloudphotos-port-forward.*
 .banana-cloud-export
+.banana-cloud-setup.json
+.banana-cloud-setup-*

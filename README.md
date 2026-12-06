@@ -2,7 +2,7 @@
 
 A native iOS photo and file library that stores your originals on your own server. Built for sideloading and a Raspberry Pi with an attached drive. No TestFlight, App Store, subscription or public registration is required.
 
-**Release candidate: 1.10.0 (build 15).** Compilation and packaging have been checked. Device, gesture, playback and end-to-end checks remain pending; this release is prepared as a draft.
+**Release candidate: 1.10.1 (build 16).** Compilation and packaging have been checked. Device, gesture, playback and end-to-end checks remain pending; this release is prepared as a draft.
 
 ## What it includes
 
@@ -16,17 +16,31 @@ A native iOS photo and file library that stores your originals on your own serve
 - Email/password accounts, administrator controls, a default 200 GB personal allowance and 30-day Recently Deleted for photos/videos.
 - A FastAPI/SQLite backend, Docker Compose deployment and optional Caddy HTTPS for access away from home.
 
-## Install
+## Get started
 
-1. Prepare a mounted drive and start the backend using the [server installation guide](docs/backend-install.md). The instructions do not format drives.
-2. Create your first account and promote it to administrator using the hidden password prompt described in that guide.
-3. Sign and sideload the app using the [iPhone installation guide](docs/ios-install.md). An unsigned IPA requires re-signing before installation.
-4. Enter your server address and account details. For access outside your home, configure [public HTTPS](docs/remote-access.md).
+**[Start here →](docs/quick-start.md)**
 
-**Requirements:** iOS 18+, a Mac with Xcode 26+, and a 64-bit Linux server with Docker Compose. A Raspberry Pi 4/5 with 4 GB RAM is a practical starting point. The backend also supports other hosts supported by its dependencies. The interface uses native Liquid Glass on iOS 26 and system materials on earlier supported versions.
+| If you are… | Start with… |
+| --- | --- |
+| Joining a family's existing cloud | [Install the iPhone app](docs/quick-start.md#2-install-on-your-iphone), then enter the address/account your administrator gives you |
+| Setting up a new household server | Run the guided installer below on your Pi, then install the app |
+| Updating an existing server | Follow the [backup-first upgrade guide](docs/backend-install.md#back-up-before-upgrading) |
+
+For a new server, download/extract the source ZIP on a 64-bit Raspberry Pi / Linux server with an already-mounted drive, then run:
+
+```bash
+python3 setup.py
+```
+
+The four-step wizard can install Docker on supported Raspberry Pi OS / Debian, lets you choose the mounted drive, saves the configuration, starts the server and creates your administrator. It never formats a drive or overwrites an existing installation. The server's welcome page has a **Copy address** button and phone setup instructions.
+
+On iPhone, use the prebuilt IPA with **Sideloadly on Mac or Windows**. End users do not need Xcode. Apple signing and periodic renewal are still required; [the quick start](docs/quick-start.md) explains automatic refresh. The current release remains a draft, so downloads are owner-only until publication; source builds remain available.
+
+**Requirements:** iOS 18+ for the app; a Mac or Windows computer for IPA signing. Building the app from source needs Xcode 26+. The server needs a 64-bit Linux OS, a mounted data drive and Docker Compose (the wizard can install Docker on Debian 12/13). A Pi 4/5 with 4 GB RAM is a practical starting point. Native Liquid Glass is used on iOS 26, with system materials on earlier supported versions.
 
 | Guide | Contents |
 | --- | --- |
+| [Quick start](docs/quick-start.md) | Guided server setup and the simplest iPhone install |
 | [Using Banana Cloud](docs/user-guide.md) | Imports, automatic backup, Family, sharing, files, deletion and cache limits |
 | [Server installation](docs/backend-install.md) | Existing drive, accounts, upgrades and independent backups |
 | [iPhone installation](docs/ios-install.md) | Xcode, unsigned IPA files, signing and updates |
