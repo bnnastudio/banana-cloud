@@ -6,7 +6,7 @@
 
 You need a Raspberry Pi / Linux server with a **64-bit OS**, an attached drive that is **already mounted**, and an Internet connection for the initial download. Use your normal Linux account. Your drive's existing files stay in place; the installer does not format it.
 
-Download and extract the [source ZIP](https://github.com/bnnastudio/banana-cloud/archive/refs/heads/main.zip), open a terminal in the extracted folder **on the Pi**, and run:
+Download and extract the [server package](https://github.com/bnnastudio/banana-cloud/releases/download/v1.10.1/banana-cloud-backend-v1.10.1.tar.gz) (or the [source ZIP](https://github.com/bnnastudio/banana-cloud/archive/refs/heads/main.zip)), open a terminal in the extracted folder **on the Pi**, and run:
 
 ```bash
 python3 setup.py
@@ -37,7 +37,7 @@ Keep the drive mounted before Docker starts after a reboot. The installer does n
 
 **You do not need Xcode if you use the prebuilt IPA.** You need a Mac or Windows computer for the initial signing/install, your iPhone with iOS 18+, a USB cable and your Apple Account.
 
-The release is currently a **draft**. Its downloads are visible to the repository owner. Everyone else can use [the Xcode source-build instructions](ios-install.md#build-from-source-with-xcode), or wait until the owner publishes the release.
+**[Download the iPhone app (.ipa)](https://github.com/bnnastudio/banana-cloud/releases/download/v1.10.1/BananaCloud-v1.10.1-build16-unsigned.ipa)** from the public [1.10.1 release](https://github.com/bnnastudio/banana-cloud/releases/tag/v1.10.1). If you prefer to build it yourself, use [the Xcode instructions](ios-install.md#build-from-source-with-xcode).
 
 1. On your computer, download **Sideloadly** from [sideloadly.io](https://sideloadly.io/). Follow its prerequisites for your computer; Windows needs the Apple components linked by Sideloadly.
 2. Download `BananaCloud-…-unsigned.ipa` from [Banana Cloud Releases](https://github.com/bnnastudio/banana-cloud/releases). Choose the **IPA**, not a source/backend archive.
@@ -71,4 +71,4 @@ For a large first backup, keep the app open on Wi-Fi and power. Prepared transfe
 | App opens but sign-in fails | Check the server address and use your Banana Cloud account, rather than your Apple Account. |
 | Works at home only | Set up [public HTTPS](remote-access.md) before connecting from mobile data. |
 
-Installer execution, Docker installation and device signing checks remain deferred. The release includes source/packaging checks; these do not replace trying the complete setup on a spare server and iPhone before publishing.
+Installer execution, Docker installation and device signing checks remain deferred. Source, compilation and packaging checks have passed; end-to-end installation has not been exercised.

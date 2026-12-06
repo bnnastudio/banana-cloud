@@ -102,6 +102,7 @@ def main():
     parser.add_argument('--export-dir', type=Path, default=ROOT / 'build/github/banana-cloud')
     parser.add_argument('--ipa', type=Path, default=ROOT / 'build/CloudPhotos-unsigned.ipa')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--release-state', choices=('draft', 'published'), default='draft', help='Package metadata only; does not publish to GitHub')
     args = parser.parse_args()
     version = (ROOT / 'VERSION').read_text().strip()
     project = (ROOT / 'ios/CloudPhotos.xcodeproj/project.pbxproj').read_text()
@@ -137,15 +138,15 @@ def main():
         'name': 'Banana Cloud', 'version': version, 'ios_build': build, 'backend_version': version,
         'database_schema': 4, 'minimum_ios': '18.0', 'build_requires': 'Xcode 26+',
         'ipa': ipa_name, 'signed': False, 'bundle_identifier': info['CFBundleIdentifier'],
-        'release_state': 'draft', 'license': None,
+        'release_state': args.release_state, 'license': None,
         'verification': {'device_compile': True, 'packaged': True, 'functional_tests_run': False,
-                         'pending': ['device installation', 'horizontal swipe/cancellation', 'video playback/dismiss', 'uploads/background lifecycle', 'permissions and deletion']},
+                         'pending': ['guided server installation', 'Docker package setup', 'first administrator creation', 'device installation', 'horizontal swipe/cancellation', 'video playback/dismiss', 'uploads/background lifecycle', 'permissions and deletion']},
     }
     (output / 'release.json').write_text(json.dumps(manifest, indent=2) + '\n')
     names = [ipa_name, f'banana-cloud-source-v{version}.zip', f'banana-cloud-backend-v{version}.tar.gz', 'release.json']
     sums = [f'{hashlib.sha256((output / name).read_bytes()).hexdigest()}  {name}' for name in sorted(names)]
     (output / 'SHA256SUMS').write_text('\n'.join(sums) + '\n')
-    print(f'Draft release assets: {output}')
+    print(f'Release assets ({args.release_state} metadata): {output}')
     print('No application tests were run. Nothing has been uploaded or published.')
 
 

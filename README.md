@@ -2,7 +2,7 @@
 
 A native iOS photo and file library that stores your originals on your own server. Built for sideloading and a Raspberry Pi with an attached drive. No TestFlight, App Store, subscription or public registration is required.
 
-**Release candidate: 1.10.1 (build 16).** Compilation and packaging have been checked. Device, gesture, playback and end-to-end checks remain pending; this release is prepared as a draft.
+**[Release 1.10.1 (build 16)](https://github.com/bnnastudio/banana-cloud/releases/tag/v1.10.1).** The app and server packages are publicly downloadable. Compilation and packaging have been checked; installer, device, gesture, playback and end-to-end checks remain pending.
 
 ## What it includes
 
@@ -34,7 +34,7 @@ python3 setup.py
 
 The four-step wizard can install Docker on supported Raspberry Pi OS / Debian, lets you choose the mounted drive, saves the configuration, starts the server and creates your administrator. It never formats a drive or overwrites an existing installation. The server's welcome page has a **Copy address** button and phone setup instructions.
 
-On iPhone, use the prebuilt IPA with **Sideloadly on Mac or Windows**. End users do not need Xcode. Apple signing and periodic renewal are still required; [the quick start](docs/quick-start.md) explains automatic refresh. The current release remains a draft, so downloads are owner-only until publication; source builds remain available.
+On iPhone, use the prebuilt IPA with **Sideloadly on Mac or Windows**. End users do not need Xcode. Apple signing and periodic renewal are still required; [the quick start](docs/quick-start.md) explains automatic refresh. Download the [iPhone IPA](https://github.com/bnnastudio/banana-cloud/releases/download/v1.10.1/BananaCloud-v1.10.1-build16-unsigned.ipa) or [server package](https://github.com/bnnastudio/banana-cloud/releases/download/v1.10.1/banana-cloud-backend-v1.10.1.tar.gz) from the public release.
 
 **Requirements:** iOS 18+ for the app; a Mac or Windows computer for IPA signing. Building the app from source needs Xcode 26+. The server needs a 64-bit Linux OS, a mounted data drive and Docker Compose (the wizard can install Docker on Debian 12/13). A Pi 4/5 with 4 GB RAM is a practical starting point. Native Liquid Glass is used on iOS 26, with system materials on earlier supported versions.
 

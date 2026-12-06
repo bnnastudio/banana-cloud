@@ -2,7 +2,7 @@
 
 **For the easiest route, use the prebuilt IPA and [the quick start](quick-start.md#2-install-on-your-iphone).** A Mac or Windows computer can sign/install it using Sideloadly; Xcode is only needed when building the source yourself.
 
-Requires iOS 18+ and valid Apple signing. No App Store or TestFlight submission is needed. The current release stays a draft, so release assets are visible to the owner until publication.
+Requires iOS 18+ and valid Apple signing. No App Store or TestFlight submission is needed. Version 1.10.1 is [publicly available](https://github.com/bnnastudio/banana-cloud/releases/tag/v1.10.1).
 
 ## Install the IPA with Sideloadly
 
@@ -25,6 +25,21 @@ Requires a Mac with **Xcode 26 or newer**. There are no third-party Swift packag
 3. Select the app target → Signing & Capabilities. Enable automatic signing and select your team.
 4. For a fresh install, replace `com.example.bananacloud` with a unique identifier you control. For an update, retain the installed identifier/team. The public source project has no team assigned.
 5. Connect/trust the iPhone, select it as the destination and choose Product → Run. Follow any Developer Mode/developer-trust prompts.
+
+### Does an Xcode-installed app expire?
+
+Yes. Installing with Xcode still uses an Apple signing profile:
+
+| Signing account | What to expect |
+| --- | --- |
+| Free Apple Account / Personal Team | The profile expires **7 days after issuance**. Rebuild and install again from Xcode to renew it. |
+| Paid Apple Developer Program | Profiles usually last **up to a year**. The actual profile and signing certificate determine the expiry. Renew/re-sign before those expire. |
+
+Expiry prevents the sideloaded app from opening; it does not delete the originals on your Pi. Install over the existing app using the same bundle identifier/team to retain its on-device state. Xcode does not automatically keep an installed free-account app renewed while your Mac is off; return to Xcode to rebuild/install, or use your sideloading tool's supported refresh flow.
+
+Apple documents the [Personal Team seven-day limit](https://developer.apple.com/help/account/basics/about-your-developer-account) and [provisioning-profile expiration](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles).
+
+### Build commands
 
 Compile and package without tests:
 

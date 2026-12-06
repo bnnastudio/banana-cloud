@@ -2,7 +2,7 @@
 
 Versions use semantic versioning. iOS build numbers increase for each distributed build.
 
-## 1.10.1 — draft
+## 1.10.1 — 2026-12-06
 
 - Added `python3 setup.py`: a four-step first-install wizard for mounted-drive selection, optional official Docker installation, configuration, startup and administrator creation. Existing configurations/libraries are preserved.
 - Added atomic, local-only `setup-admin` account bootstrap with a configurable allowance and hidden password prompt. It refuses to modify an existing household.

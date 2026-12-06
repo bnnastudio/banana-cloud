@@ -86,3 +86,5 @@ Application tests are intentionally deferred. Existing shared-album regression c
 The owner publishes a reviewed draft manually through GitHub Releases. No app-store submission or license choice is implied by publishing a release.
 
 The workflows use the standard `macos-26-intel` image with Xcode 26.5. Earlier 1.10.0 runs could not acquire an ARM runner; the next draft uses the Intel pool. No larger paid runner is requested.
+
+Version [1.10.1](https://github.com/bnnastudio/banana-cloud/releases/tag/v1.10.1) is publicly published with unsigned downloads. Drafts remain the default for future automated releases; publication is an explicit owner action. Use `--release-state published` when packaging metadata for an owner-approved publication. That option does not upload or publish anything by itself.
